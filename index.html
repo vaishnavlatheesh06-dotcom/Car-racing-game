@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Racing Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>🏎️ Car Racing Game</h1>
+
+    <div class="score-board">
+        <h2>Score: <span id="score">0</span></h2>
+        <h3>High Score: <span id="highScore">0</span></h3>
+    </div>
+
+    <div class="game">
+        <div class="road-line"></div>
+        <div class="player" id="player"></div>
+        <div class="enemy" id="enemy"></div>
+
+        <div id="message">
+            <h2>Game Over!</h2>
+            <p>Click Restart to Play Again</p>
+        </div>
+    </div>
+
+    <button id="startBtn" onclick="startGame()">Start Game</button>
+
+    <div class="controls">
+        <button id="leftBtn">⬅ Left</button>
+        <button id="rightBtn">Right ➡</button>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #151515;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 15px;
+    color: #00ffcc;
+}
+
+.score-board {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 15px;
+}
+
+.game {
+    width: 300px;
+    height: 450px;
+    background: #444;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    border-left: 7px dashed white;
+    border-right: 7px dashed white;
+}
+
+/* Road animation */
+.road-line {
+    position: absolute;
+    width: 8px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(
+        to bottom,
+        white 0px,
+        white 40px,
+        transparent 40px,
+        transparent 80px
+    );
+    animation: roadMove 0.7s linear infinite;
+}
+
+@keyframes roadMove {
+    from {
+        background-position-y: 0;
+    }
+    to {
+        background-position-y: 80px;
+    }
+}
+
+/* Racing cars */
+.player, .enemy {
+    width: 45px;
+    height: 85px;
+    position: absolute;
+    border-radius: 13px 13px 9px 9px;
+    z-index: 2;
+}
+
+/* Red player car */
+.player {
+    background: linear-gradient(
+        to right,
+        #a90000,
+        #ff2020,
+        #d00000
+    );
+    bottom: 20px;
+    left: 125px;
+
+    box-shadow:
+        inset 5px 0 rgba(255,255,255,0.15),
+        inset -5px 0 rgba(0,0,0,0.2);
+}
+
+/* Blue enemy car */
+.enemy {
+    background: linear-gradient(
+        to right,
+        #003399,
+        #008cff,
+        #003399
+    );
+    top: -90px;
+    left: 55px;
+
+    box-shadow:
+        inset 5px 0 rgba(255,255,255,0.15),
+        inset -5px 0 rgba(0,0,0,0.2);
+}
+
+/* Front and rear windows */
+.player::before,
+.enemy::before {
+    content: "";
+    position: absolute;
+    width: 27px;
+    height: 19px;
+    left: 9px;
+    top: 12px;
+    background: linear-gradient(
+        135deg,
+        #d9f5ff,
+        #75b9d8
+    );
+    border-radius: 6px;
+    box-shadow: 0 39px 0 #75b9d8;
+}
+
+/* Four car wheels */
+.player::after,
+.enemy::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 19px;
+    left: -5px;
+    top: 15px;
+    background: #080808;
+    border-radius: 3px;
+    box-shadow:
+        47px 0 #080808,
+        0 38px #080808,
+        47px 38px #080808;
+}
+
+/* Game over message */
+#message {
+    display: none;
+    position: absolute;
+    top: 40%;
+    width: 100%;
+    background: rgba(0,0,0,0.85);
+    padding: 20px;
+    z-index: 5;
+}
+
+#message h2 {
+    color: red;
+    margin-bottom: 10px;
+}
+
+/* Buttons */
+button {
+    padding: 12px 22px;
+    margin: 12px 5px;
+    border: none;
+    border-radius: 8px;
+    background: #00cc99;
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00ffcc;
+}
+
+.controls {
+    margin-top: 5px;
+}
+
+@media (max-width: 400px) {
+    .game {
+        width: 280px;
+    }
+
+    .score-board {
+        gap: 15px;
+    }
+}
